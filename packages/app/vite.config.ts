@@ -1,6 +1,7 @@
 import adapter from '@sveltejs/adapter-static';
 import { sveltekit } from '@sveltejs/kit/vite';
-import { defineConfig, createServer } from 'vite';
+import { defineConfig } from 'vite';
+import { createRequire } from 'node:module';
 import { existsSync, mkdirSync, realpathSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -97,27 +98,39 @@ type SiteHints = {
 	redirects: RedirectRule[];
 };
 
-/** Load config via a short-lived Vite SSR graph (config-only getfilepress alias). */
+const require = createRequire(import.meta.url);
+
+/**
+ * Bundle the site config with esbuild. A nested Vite server's module runner
+ * leaves `fetchModule` unanswered (`transport invoke timed out after 60000ms`)
+ * while this file is itself being loaded by Vite.
+ */
+function siteConfigBundler(): { build: (options: Record<string, unknown>) => Promise<unknown> } {
+	const viteEntry = require.resolve('vite');
+	return require(require.resolve('esbuild', { paths: [dirname(viteEntry)] }));
+}
+
+/** Load config through esbuild so `getfilepress` stays the config-only entry. */
 async function loadSiteHints(): Promise<SiteHints> {
 	const fallback: SiteHints = { paths: [], theme: 'essay', redirects: [] };
-	const temp = await createServer({
-		configFile: false,
-		root: siteRoot,
-		logLevel: 'silent',
-		resolve: {
-			alias: [
-				{ find: /^getfilepress\/server$/, replacement: coreServer },
-				{ find: /^getfilepress\/theme$/, replacement: coreTheme },
-				// Config-only — avoid pulling Essay Svelte components into this loader.
-				{ find: /^getfilepress$/, replacement: coreConfig }
-			]
-		},
-		server: { middlewareMode: true },
-		appType: 'custom',
-		optimizeDeps: { noDiscovery: true, include: [] }
-	});
+	const outfile = join(filepressCache, 'site-config.bundle.mjs');
 	try {
-		const mod = await temp.ssrLoadModule(pathToFileURL(siteConfig).href);
+		await siteConfigBundler().build({
+			absWorkingDir: siteRoot,
+			entryPoints: [siteConfig],
+			bundle: true,
+			format: 'esm',
+			platform: 'node',
+			outfile,
+			logLevel: 'silent',
+			alias: {
+				'getfilepress/server': coreServer,
+				'getfilepress/theme': coreTheme,
+				// Config-only — avoid pulling Essay Svelte components into this loader.
+				getfilepress: coreConfig
+			}
+		});
+		const mod = await import(`${pathToFileURL(outfile).href}?t=${Date.now()}`);
 		const cfg = mod.default as {
 			paths?: PathMount[];
 			theme?: ThemePreset;
@@ -137,8 +150,6 @@ async function loadSiteHints(): Promise<SiteHints> {
 		const detail = err instanceof Error ? err.message : String(err);
 		console.warn(`filepress: could not load site config (${detail}); continuing with defaults.`);
 		return fallback;
-	} finally {
-		await temp.close();
 	}
 }
 

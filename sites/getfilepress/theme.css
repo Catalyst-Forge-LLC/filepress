@@ -42,9 +42,8 @@ html body { font-size: 1.0625rem; line-height: 1.65; }
 .stage .sheet .set { font-size: 1.1875rem; line-height: 1.6; }
 .stage .sheet .set + .set { margin-top: 0.9rem; }
 .stage .sheet .date { color: #4d5356; }
-.stage .act { display: flex; flex-wrap: wrap; gap: 0.75rem; }
-.stage .act button { min-height: 58px; padding: 0 1.6rem; border: 3px solid #16181a; border-radius: 2px; background: #fff; color: #16181a; font-size: 1.125rem; font-weight: 700; }
-.stage .act button:hover { background: #16181a; color: #fff; }
+.stage { --switch: #d9dcd6; --switch-on: #16181a; --switch-on-ink: #fff; }
+.stage .switch { margin-bottom: -0.5rem; }
 .stage a { font-weight: 600; }
 .shows { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 2.5rem 2rem; }
 .prose > .shows { max-width: 82rem !important; }
@@ -53,4 +52,4 @@ html body { font-size: 1.0625rem; line-height: 1.65; }
 .shows a:hover img { transform: translate(-4px, -4px); box-shadow: 0 0 0 2px #16181a, 8px 8px 0 #16181a; }
 .shows strong { display: block; margin: 0.9rem 0 0.2rem; font-size: 1.4rem; }
 @media (min-width: 68rem) { .prose > .shows { grid-column: 2 / 5; padding-right: var(--gutter); } }
-@media (max-width: 62rem) { .stage .press { width: 70%; max-width: 20rem; } .stage .sheet { box-shadow: 0 0 0 2px #16181a, 6px 6px 0 #16181a; } }
+@media (max-width: 62rem) { .stage { padding-top: 1.25rem !important; } .stage .press { width: 58%; max-width: 17rem; } .stage .sheet { min-height: 17rem; } .stage .sheet pre { font-size: 0.95rem; } .stage .sheet { box-shadow: 0 0 0 2px #16181a, 6px 6px 0 #16181a; } }

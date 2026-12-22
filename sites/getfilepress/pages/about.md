@@ -35,4 +35,4 @@ This site is FilePress (`sites/getfilepress` in the engine monorepo). `sites/dem
 
 Other Catalyst Forge sites on FilePress (internal examples, not customer adoption) include [haulout.dev](https://haulout.dev) and [localslip.dev](https://localslip.dev). They use Essay plus a site-root `theme.css`.
 
-Maintained by [Catalyst Forge](https://github.com/Catalyst-Forge-LLC). MIT licensed.
+Maintained by [Catalyst Forge](https://catalystforge.com/tools/). MIT licensed.

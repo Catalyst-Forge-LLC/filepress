@@ -1,5 +1,5 @@
 ---
-title: Why files
+title: Why files?
 date: 2026-08-11
 updated: 2026-08-28
 description: Edit Markdown in git, push, ship a static site. Durable publishing without a CMS.

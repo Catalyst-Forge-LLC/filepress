@@ -10,22 +10,19 @@ header: false
 <img class="press" src="/art/press.webp" alt="" width="696" height="883">
 <div class="work">
 <p class="lede">Turn a folder of pages and posts into a static website with navigation, tags, and feeds. Your content stays in files you can edit and version, and you deploy the result to any static host.</p>
+<a class="cta" href="/docs/getting-started">Build your first site</a>
+<div class="switch" role="group" aria-label="View"><button type="button" data-set="file" aria-pressed="false">Markdown file</button><button type="button" data-set="page" aria-pressed="true">The page</button></div>
 <div class="sheet" aria-live="polite">
 <div data-when="page">
 <p class="date">11 August 2026, in workflow and getting-started</p>
-<h2>Why files</h2>
+<h2>Why files?</h2>
 <p class="set">A post is a file. Frontmatter is YAML. The source of truth is the same git repo used for code.</p>
 <p class="set"><strong>Edit anywhere.</strong> Laptop editor, GitHub web, mobile app…</p>
 <p class="set"><a href="/posts/why-files">Read the actual page</a></p>
 </div>
 <div data-when="file" hidden>
-<pre><code>---&#10;title: Why files&#10;date: 2026-08-11&#10;tags: [workflow, getting-started]&#10;---&#10;&#10;A post is a file. Frontmatter is YAML.&#10;The source of truth is the same git&#10;repo used for code.&#10;&#10;- **Edit anywhere.** Laptop editor,&#10;  GitHub web, mobile app…</code></pre>
+<pre><code>---&#10;title: Why files?&#10;date: 2026-08-11&#10;tags: [workflow, getting-started]&#10;---&#10;&#10;A post is a file. Frontmatter is YAML.&#10;The source of truth is the same git&#10;repo used for code.&#10;&#10;- **Edit anywhere.** Laptop editor,&#10;  GitHub web, mobile app…</code></pre>
 </div>
-</div>
-<div class="act">
-<a class="cta" href="/docs/getting-started">Build your first site</a>
-<button type="button" data-set="file" data-when="page">Show me the file</button>
-<button type="button" data-set="page" data-when="file" hidden>Pull the press</button>
 </div>
 <p>Requires a local build environment.</p>
 </div>

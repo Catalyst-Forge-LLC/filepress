@@ -48,10 +48,9 @@ The scene is HTML inside a Markdown page. Keep it free of blank lines, or Markdo
 <section class="stage" data-scene="before" aria-label="Product overview">
 <h1>Say the job in one line.</h1>
 <a class="cta" href="/install">Install it</a>
+<div class="switch" role="group" aria-label="Version"><button type="button" data-set="before" aria-pressed="true">Before</button><button type="button" data-set="after" aria-pressed="false">After</button></div>
 <p data-when="before">What goes in.</p>
 <p data-when="after" hidden>What comes out.</p>
-<button type="button" data-set="after" data-when="before">Run it</button>
-<button type="button" data-set="before" data-when="after" hidden>Go back</button>
 </section>
 ```
 
@@ -67,6 +66,10 @@ Set `header: false` in that page's frontmatter. The scene has its own `h1`, and 
 
 Write the finished state into the HTML, so the page makes sense before the script loads. For anything more than two states, write a small script of your own and put it in `static/`.
 
+Use `class="switch"` for a demo control. It joins the choices in one track and shows which is on, so nobody mistakes it for the install button. Set its colors with `--switch`, `--switch-on` and `--switch-on-ink`. Put it directly above the thing it changes, so a phone shows both at once.
+
+If the tool isn't only for developers, show an example from outside software too. Wrap a menu in `<label class="picker">` and let people choose one.
+
 ## Fonts and pictures
 
 - Put `.woff2` files in `static/fonts/` with their license, and add an `@font-face` rule at the top of `theme.css`.
@@ -76,5 +79,6 @@ Write the finished state into the HTML, so the page makes sense before the scrip
 ## Before you ship
 
 - Try 1440, 768 and 390 pixels wide. Nothing should scroll sideways.
+- At 390, look at the page as well as measuring it. Pictures should fit, and tapping a control should change something you can see.
 - Use the demo with a keyboard. Focus should stay visible and never vanish with a hidden button.
 - Turn on Reduce Motion. The theme stops transitions, but scripts are yours to check.

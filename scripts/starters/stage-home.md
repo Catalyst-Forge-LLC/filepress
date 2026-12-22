@@ -15,9 +15,8 @@ order: 0
 <p>State the prerequisite or limit that matters before starting.</p>
 </div>
 <div class="demo">
+<div class="switch" role="group" aria-label="Version"><button type="button" data-set="before" aria-pressed="true">Before</button><button type="button" data-set="after" aria-pressed="false">After</button></div>
 <p class="show" aria-live="polite"><span data-when="before">Show the real input: the messy draft, the lost file, the command nobody remembers.</span><span data-when="after" hidden>Show the real output: what the product hands back for that exact input.</span></p>
-<button type="button" data-set="after" data-when="before">Name the action</button>
-<button type="button" data-set="before" data-when="after" hidden>Go back</button>
 </div>
 </section>
 

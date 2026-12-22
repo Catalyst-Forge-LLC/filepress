@@ -12,8 +12,11 @@ import { writingPostRedirects, type RedirectRule } from './redirects';
 export type { PathMount } from './paths-shared';
 export type { RedirectRule } from './redirects';
 
-export const THEME_PRESETS = ['essay', 'ink', 'folio'] as const;
+export const THEME_PRESETS = ['essay', 'ink', 'folio', 'stage'] as const;
 export type ThemePreset = (typeof THEME_PRESETS)[number];
+/** Share preview shape: a small square beside the text, or a wide picture above it. */
+export const OG_CARDS = ['summary', 'large'] as const;
+export type OgCard = (typeof OG_CARDS)[number];
 export interface NewsletterConfig {
 	/** Full URL to an external signup form (Buttondown, Substack, etc.). */
 	url: string;
@@ -66,6 +69,8 @@ export interface SiteConfig {
 	 * Defaults to `logo` when unset.
 	 */
 	ogImage: string | null;
+	/** `large` suits a 1200×630 picture; `summary` suits a square logo. */
+	ogCard: OgCard;
 	/** Canonical origin, no trailing slash, e.g. "https://example.com". */
 	url: string;
 	author: string;
@@ -109,6 +114,8 @@ export interface SiteConfigInput {
 	logo?: string | null;
 	/** Open Graph image path; defaults to `logo`. */
 	ogImage?: string;
+	/** Share preview shape. Default `summary`. Use `large` with a 1200×630 `ogImage`. */
+	ogCard?: OgCard;
 	author?: string;
 	postsPerPage?: number;
 	/** Static page slug to show at `/` (post index then lives at `/posts`). */
@@ -228,6 +235,7 @@ export function defineFilepressConfig(input: SiteConfigInput): SiteConfig {
 		lede: (input.lede ?? '').trim() || null,
 		logo,
 		ogImage: (input.ogImage ?? '').trim() || logo,
+		ogCard: normalizeOgCard(input.ogCard),
 		url: stripTrailingSlashes(url),
 		author: (input.author ?? '').trim() || title,
 		postsPerPage:
@@ -249,6 +257,14 @@ export function defineFilepressConfig(input: SiteConfigInput): SiteConfig {
 /** Engine + site rules to write into `build/_redirects`. */
 export function buildRedirectRules(site: Pick<SiteConfig, 'homePage' | 'redirects'>): RedirectRule[] {
 	return [...(site.homePage ? writingPostRedirects() : []), ...site.redirects];
+}
+
+function normalizeOgCard(card: OgCard | undefined): OgCard {
+	const name = card ?? 'summary';
+	if (!OG_CARDS.includes(name)) {
+		throw new Error(`filepress.config: \`ogCard\` must be ${OG_CARDS.join(' or ')} (got "${String(card)}").`);
+	}
+	return name;
 }
 
 function normalizeTheme(theme: ThemePreset | undefined): ThemePreset {

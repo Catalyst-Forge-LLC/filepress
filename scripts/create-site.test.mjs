@@ -136,6 +136,22 @@ test('root delegation cannot edit a package outside the site ancestors', (t) => 
 });
 
 
+test('stage starter is draft and ships the preset, theme, and demo script', (t) => {
+	const root = mkdtempSync(join(tmpdir(), 'filepress-stage-'));
+	t.after(() => rmSync(root, { recursive: true, force: true }));
+	const site = join(root, 'stage');
+	assert.equal(run(site, '--layout', 'stage').status, 0);
+	const config = readFileSync(join(site, 'filepress.config.ts'), 'utf8');
+	assert.match(config, /theme: 'stage'/);
+	assert.match(config, /homePage: 'home'/);
+	const page = readFileSync(join(site, 'pages', 'home.md'), 'utf8');
+	assert.match(page, /draft: true/);
+	assert.match(page, /header: false/);
+	assert.match(page, /class="stage"/);
+	assert.ok(existsSync(join(site, 'static', 'scene.js')));
+	assert.notEqual(run(join(root, 'other'), '--layout', 'loud').status, 0);
+});
+
 test('landing starter is draft, self-contained, and preserves the blog default', (t) => {
 	const root = fixture(t);
 	const landing = join(root, 'landing');

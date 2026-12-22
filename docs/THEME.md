@@ -14,7 +14,7 @@ If the file is empty/absent of rules, the default Essay look is unchanged.
 Load order:
 
 1. Engine Essay theme (`getfilepress` / `@filepress/core/theme`) — `@layer filepress`
-2. Named preset from config `theme` (`essay` | `ink` | `folio`) — Essay is a no-op sheet
+2. Named preset from config `theme` (`essay` | `ink` | `folio` | `stage`) — Essay is a no-op sheet; `stage` adds a full-width opening scene ([BOLD.md](./BOLD.md))
 3. Your `theme.css` — `@layer site`
 
 `@layer filepress, site` is declared first. Site rules win even if Vite injects Essay CSS later (dev) or splits the sheets (build). First paint inlines your `theme.css` (minus remote `@import`) in the document head so the page does not flash Essay parchment, then restyle.

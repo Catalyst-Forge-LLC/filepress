@@ -29,7 +29,7 @@
 		<meta property="og:url" content={canonical} />
 		{#if ogImage}
 			<meta property="og:image" content={ogImage} />
-			<meta name="twitter:card" content="summary" />
+			<meta name="twitter:card" content={config.ogCard === 'large' ? 'summary_large_image' : 'summary'} />
 			<meta name="twitter:image" content={ogImage} />
 		{/if}
 		{#if data.mode === 'page' && data.isDraft}
@@ -40,17 +40,21 @@
 
 {#snippet homeArticle()}
 	<article class="static-page home-page">
+		{#if page?.header || data.isDraft}
 		<header class="page-header">
 			{#if data.isDraft}
 				<p class="draft-banner">
 					Draft — shown in local listings; excluded from production sitemap.
 				</p>
 			{/if}
-			{#if config.lede}
-				<p class="hero-lede">{config.lede}</p>
+			{#if page?.header}
+				{#if config.lede}
+					<p class="hero-lede">{config.lede}</p>
+				{/if}
+				<h1>{page.title}</h1>
 			{/if}
-			<h1>{page?.title}</h1>
 		</header>
+		{/if}
 
 		<div class="prose">{@html page?.html}</div>
 	</article>

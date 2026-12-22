@@ -13,7 +13,8 @@
 			"items": [
 				{ "id": "import", "title": "Import" },
 				{ "id": "genie", "title": "Genie" },
-				{ "id": "theme", "title": "Theme" }
+				{ "id": "theme", "title": "Theme" },
+				{ "id": "bold", "title": "Bold sites" }
 			]
 		},
 		{

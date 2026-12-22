@@ -15,6 +15,7 @@ export {
 	ogImageUrl,
 	postsIndexPath,
 	buildRedirectRules,
+	OG_CARDS,
 	THEME_PRESETS,
 	NAV_ICON_NAMES
 } from './config';
@@ -27,6 +28,7 @@ export type {
 	NavIconName,
 	FooterCredit,
 	PathMount,
+	OgCard,
 	ThemePreset,
 	RedirectRule
 } from './config';

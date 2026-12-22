@@ -52,6 +52,8 @@ export interface RawPageFrontmatter {
 	draft?: unknown;
 	/** Optional nav/sort weight; lower first. */
 	order?: unknown;
+	/** `false` when the body supplies its own heading. */
+	header?: unknown;
 }
 
 /** Validated metadata for a static Markdown page (`pages/*.md` → `/<slug>`). */
@@ -62,6 +64,8 @@ export interface PageMeta {
 	draft: boolean;
 	/** Sort weight for listings/nav helpers; default 0. */
 	order: number;
+	/** False when the page body carries its own `h1`, so the engine leaves its header out. */
+	header: boolean;
 	/** Source file path, e.g. "/pages/about.md". */
 	sourcePath: string;
 }

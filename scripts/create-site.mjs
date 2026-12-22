@@ -60,7 +60,7 @@ const name = args._[0];
 if (!name) {
 	fail(
 		'missing site name.\n' +
-			'  Usage: node scripts/create-site.mjs <name> [--title ..] [--url ..] [--external <path>] [--layout blog|landing]\n' +
+			'  Usage: node scripts/create-site.mjs <name> [--title ..] [--url ..] [--external <path>] [--layout blog|landing|stage]\n' +
 			'  Deploy: --pages-project <project> --production-branch <branch> [--root-package <path/package.json>]\n' +
 			'  A nested site with a Pages target gets root ship delegation from the nearest ancestor package.json.'
 	);
@@ -70,7 +70,7 @@ if (!/^[a-z0-9][a-z0-9-]*$/.test(name)) {
 }
 
 const layout = args.layout || 'blog';
-if (!['blog', 'landing'].includes(layout)) fail('--layout must be blog or landing');
+if (!['blog', 'landing', 'stage'].includes(layout)) fail('--layout must be blog, landing, or stage');
 const external = Boolean(args.external);
 const target = external ? resolve(repoRoot, args.external) : join(repoRoot, 'sites', name);
 
@@ -143,7 +143,7 @@ writeFileSync(
 export default defineFilepressConfig({
 	title: ${JSON.stringify(title)},
 	description: 'A filepress site.',
-${layout === 'landing' ? "\thomePage: 'home',\n\tnav: [{ label: 'Home', href: '/' }, { label: 'About', href: '/about' }]," : ''}
+${layout === 'stage' ? "\ttheme: 'stage',\n" : ''}${layout !== 'blog' ? "\thomePage: 'home',\n\tnav: [{ label: 'Home', href: '/' }, { label: 'About', href: '/about' }]," : ''}
 	url: ${JSON.stringify(url)},
 	author: ${JSON.stringify(title)},
 	logo: null,
@@ -164,6 +164,11 @@ Thumbs.db
 `
 );
 
+if (layout === 'stage') {
+	copyFileSync(join(scriptDir, 'starters', 'stage-home.md'), join(target, 'pages', 'home.md'));
+	copyFileSync(join(scriptDir, 'starters', 'stage.css'), join(target, 'theme.css'));
+	copyFileSync(join(scriptDir, 'starters', 'scene.js'), join(target, 'static', 'scene.js'));
+}
 if (layout === 'landing') {
 	copyFileSync(join(scriptDir, 'starters', 'home.md'), join(target, 'pages', 'home.md'));
 	copyFileSync(join(scriptDir, 'starters', 'landing.css'), join(target, 'theme.css'));
@@ -264,7 +269,7 @@ override the default Essay theme.
 
 ## Shape the opening
 
-${layout === 'landing' ? 'Edit \`pages/home.md\`: describe the reader, product form, bounded result, example, and first action. The page is a draft until you replace the prompts and remove \`draft: true\`. \`theme.css\` supplies a responsive opening and keeps technical labels below the explanation. Choose your own type and palette. The draft flag does not block builds or hosting, so replace the prompts before publishing. Carry the same short worked example into your public product README, then check its GitHub and package-registry rendering. Reuse a maintained fixture or full-output link; a site deployment does not update the package README.' : 'This starter opens on the post list. For a product or service landing page, create a new site with \`--layout landing\`. Existing sites keep their layout.'}
+${layout === 'stage' ? 'Edit \`pages/home.md\` and \`theme.css\`: choose one object that belongs to your product, take the color, texture and type from it, and make the demo do the real job. \`static/scene.js\` runs the two-state demo; the page works without it. The page is a draft until you replace the prompts and remove \`draft: true\`, but the draft flag does not block builds or hosting. See docs/BOLD.md in the FilePress repository.' : layout === 'landing' ? 'Edit \`pages/home.md\`: describe the reader, product form, bounded result, example, and first action. The page is a draft until you replace the prompts and remove \`draft: true\`. \`theme.css\` supplies a responsive opening and keeps technical labels below the explanation. Choose your own type and palette. The draft flag does not block builds or hosting, so replace the prompts before publishing. Carry the same short worked example into your public product README, then check its GitHub and package-registry rendering. Reuse a maintained fixture or full-output link; a site deployment does not update the package README.' : 'This starter opens on the post list. For a product or service landing page, create a new site with \`--layout landing\`. Existing sites keep their layout.'}
 
 ## Deploy
 

@@ -10,11 +10,13 @@ export default defineFilepressConfig({
 	tagline: 'Easy websites, no CMS to run.',
 	lede: "Static site builder for Markdown",
 	homePage: 'home',
-	logo: '/logo.png',
-	ogImage: '/logo.png',
+	logo: null,
+	ogImage: '/og.png',
+	ogCard: 'large',
+	theme: 'stage',
 	nav: [
-		{ label: 'Home', href: '/' },
 		{ label: 'Docs', href: '/docs' },
+		{ label: 'Showcase', href: '/showcase' },
 		{ label: 'Writing', href: '/writing' },
 		{ label: 'About', href: '/about' },
 		{ label: 'GitHub', href: github, icon: 'github' }

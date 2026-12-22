@@ -1,0 +1,23 @@
+/* Pick one object that belongs to your product and take everything from it:
+ * its color becomes the stage, its material the texture, its era the typeface.
+ * The layout comes from theme: 'stage'. These are the parts that make it yours.
+ */
+:root {
+	--stage: #1d3fbb;
+	--stage-ink: #ffffff;
+	--cta: #ffd23f;
+	--cta-hover: #ffde73;
+	--cta-ink: #14182b;
+	--link: #1d3fbb;
+	/* Self-host a font in static/fonts/, add its @font-face above, and name it here. */
+	--font-display: 'Inter Variable', system-ui, sans-serif;
+}
+
+.stage { display: flex; flex-wrap: wrap; align-items: center; gap: 2.5rem 4rem; min-height: 40rem; padding: 1.5rem var(--gutter) 3.5rem; }
+.stage .pitch { flex: 1 1 24rem; display: flex; flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+.stage h1 { font-size: clamp(2.75rem, 6vw, 5.5rem); font-weight: 800; line-height: 0.98; letter-spacing: -0.03em; }
+.stage .lede { max-width: 34rem; font-size: 1.3125rem; line-height: 1.5; }
+.stage .demo { flex: 1 1 26rem; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 1.5rem; padding: clamp(1.5rem, 3vw, 2.75rem); background: #ffffff; color: #14182b; }
+.stage .demo .show { min-height: 9rem; font-size: clamp(1.5rem, 2.6vw, 2.25rem); font-weight: 600; line-height: 1.25; }
+.stage .demo button { min-height: 52px; padding: 0 1.4rem; border: 2px solid currentColor; border-radius: 6px; background: transparent; color: inherit; font-size: 1.0625rem; font-weight: 700; }
+.stage .demo button:hover { background: #14182b; color: #ffffff; }

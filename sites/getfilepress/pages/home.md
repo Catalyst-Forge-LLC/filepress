@@ -2,23 +2,40 @@
 title: "Build a website from Markdown, without running a CMS."
 description: "Turn a folder of pages and posts into a static website with navigation, tags, and feeds. FilePress keeps your content in files you can edit and version. Start with a blog or a product landing page, then deploy the generated files to your chosen host."
 order: 0
+header: false
 ---
 
-<section class="value-hero" aria-label="FilePress overview"><div class="value-intro"><div class="value-headline"><p class="value-kind">Static site builder for Markdown</p><h1 class="hero-phrased"><span class="hero-phrase">Build a website</span> <span class="hero-phrase">from Markdown,</span> <span class="hero-phrase">without running a CMS.</span></h1></div><div class="value-pitch"><p class="value-lede">Turn a folder of pages and posts into a static website with navigation, tags, and feeds. FilePress keeps your content in files you can edit and version. Start with a blog or a product landing page, then deploy the generated files to your chosen host.</p><div class="cta-row"><a class="cta cta-primary" href="/docs/getting-started">Build your first site</a><a class="cta cta-secondary" href="#from-file-to-page">See the source and its actual page</a></div><p class="value-limit">Requires a local build environment. Publish the generated files to your chosen static host.</p></div></div>
-<figure class="value-proof worked-example example-pair" id="from-file-to-page" tabindex="-1">
-<figcaption>This Markdown file is a page you can read right now</figcaption>
-<p class="example-context">A real post from this site, not invented sample output. The source excerpt is shortened; open the rendered page to see the complete result.</p>
-<section class="example-step" aria-labelledby="example-step-1">
-<h2 id="example-step-1"><span>1 · Source file</span> Write the post as ordinary Markdown</h2>
-<p><code>posts/why-files.md</code></p><pre><code>---&#10;title: Why files&#10;date: 2026-08-11&#10;tags: [workflow, getting-started]&#10;---&#10;&#10;A post is a file. Frontmatter is YAML.&#10;The source of truth is the same git&#10;repo used for code.&#10;&#10;- **Edit anywhere.** Laptop editor,&#10;  GitHub web, mobile app…</code></pre>
+<section class="stage" data-scene="page" id="from-file-to-page" aria-label="FilePress overview">
+<h1>Build a website from Markdown, without running a CMS.</h1>
+<img class="press" src="/art/press.webp" alt="" width="696" height="883">
+<div class="work">
+<p class="lede">Turn a folder of pages and posts into a static website with navigation, tags, and feeds. Your content stays in files you can edit and version, and you deploy the result to any static host.</p>
+<div class="sheet" aria-live="polite">
+<div data-when="page">
+<p class="date">11 August 2026, in workflow and getting-started</p>
+<h2>Why files</h2>
+<p class="set">A post is a file. Frontmatter is YAML. The source of truth is the same git repo used for code.</p>
+<p class="set"><strong>Edit anywhere.</strong> Laptop editor, GitHub web, mobile app…</p>
+<p class="set"><a href="/posts/why-files">Read the actual page</a></p>
+</div>
+<div data-when="file" hidden>
+<pre><code>---&#10;title: Why files&#10;date: 2026-08-11&#10;tags: [workflow, getting-started]&#10;---&#10;&#10;A post is a file. Frontmatter is YAML.&#10;The source of truth is the same git&#10;repo used for code.&#10;&#10;- **Edit anywhere.** Laptop editor,&#10;  GitHub web, mobile app…</code></pre>
+</div>
+</div>
+<div class="act">
+<a class="cta" href="/docs/getting-started">Build your first site</a>
+<button type="button" data-set="file" data-when="page">Show me the file</button>
+<button type="button" data-set="page" data-when="file" hidden>Pull the press</button>
+</div>
+<p>Requires a local build environment.</p>
+</div>
 </section>
-<section class="example-step example-report" aria-labelledby="example-step-2">
-<h2 id="example-step-2"><span>2 · Built page</span> Readers get a titled, dated post</h2>
-<div class="example-page"><p class="example-meta">11 August 2026 · workflow · getting-started</p><h3>Why files</h3><p>A post is a file. Frontmatter is YAML. The source of truth is the same git repo used for code.</p><p><strong>Edit anywhere.</strong> Laptop editor, GitHub web, mobile app…</p><a href="/posts/why-files">Read the actual page →</a></div><p class="example-payoff">The build supplies the page, its place in Writing, tag pages, and feed entry. Your source stays a text file.</p>
-</section>
-<p class="value-note">The preview above is an excerpt of the post, not an embedded screenshot. Edit the source, preview locally, and rebuild when the writing changes.</p>
-<p class="example-links"><a href="/posts/why-files">Open Why files</a> · <a href="https://github.com/Catalyst-Forge-LLC/filepress/blob/main/sites/getfilepress/posts/why-files.md">Inspect its Markdown source</a></p>
-</figure></section>
+
+That is a real post from this site, shortened. The build supplies the page, its place in Writing, its tag pages, and its feed entry. [Inspect its Markdown source](https://github.com/Catalyst-Forge-LLC/filepress/blob/main/sites/getfilepress/posts/why-files.md).
+
+## It can look like anything
+
+A folder of Markdown does not have to look like one. These sites use the same engine as this page, and each keeps its own look in one stylesheet. [See the showcase](/showcase), or [make a bold one yourself](/docs/bold).
 
 For a product or service, [start with a landing page](/docs/landing-pages). It gives you a draft opening and responsive example layout.
 
@@ -107,3 +124,5 @@ These are Catalyst Forge sites, not independent customer adoption. All of them u
 ## What ships
 
 A reverse-chronological index, or a custom home like this one (`homePage`). Tags, RSS, sitemap, robots.txt. Essay theme, plus `ink` / `folio` presets and a site-root `theme.css`. Optional `paths` mounts for a site-owned HTML tree. Optional Genie, locally. Experiments stay in `.filepress-genie/`. What gets committed is CSS, files, and config.
+
+<script src="/scene.js" defer></script>

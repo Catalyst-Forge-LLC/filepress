@@ -23,7 +23,7 @@
 	<meta property="og:url" content={canonical} />
 	{#if ogImage}
 		<meta property="og:image" content={ogImage} />
-		<meta name="twitter:card" content="summary" />
+		<meta name="twitter:card" content={config.ogCard === 'large' ? 'summary_large_image' : 'summary'} />
 		<meta name="twitter:image" content={ogImage} />
 	{/if}
 </svelte:head>

@@ -219,6 +219,7 @@ export function parsePage(
 		description,
 		draft: fm.draft === true,
 		order,
+		header: fm.header !== false,
 		sourcePath: path,
 		body: parsed.content
 	};

@@ -25,7 +25,7 @@
 	<meta property="og:url" content={canonical} />
 	{#if ogImage}
 		<meta property="og:image" content={ogImage} />
-		<meta name="twitter:card" content="summary" />
+		<meta name="twitter:card" content={config.ogCard === 'large' ? 'summary_large_image' : 'summary'} />
 		<meta name="twitter:image" content={ogImage} />
 	{/if}
 	{#if data.isDraft}
@@ -34,14 +34,16 @@
 </svelte:head>
 
 <article class="static-page">
+	{#if page.header || data.isDraft}
 	<header class="page-header">
 		{#if data.isDraft}
 			<p class="draft-banner">
 				Draft — shown in local listings; excluded from production sitemap.
 			</p>
 		{/if}
-		<h1>{page.title}</h1>
+		{#if page.header}<h1>{page.title}</h1>{/if}
 	</header>
+	{/if}
 
 	<div class="prose">{@html page.html}</div>
 </article>

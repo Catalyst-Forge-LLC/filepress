@@ -26,6 +26,16 @@ describe('defineFilepressConfig', () => {
 		expect(cfg.redirects).toEqual([]);
 	});
 
+	it('accepts the stage preset and a large share card', () => {
+		const cfg = defineFilepressConfig({ title: 'X', url: 'https://x.example.com', theme: 'stage', ogCard: 'large' });
+		expect(cfg.theme).toBe('stage');
+		expect(cfg.ogCard).toBe('large');
+		expect(defineFilepressConfig({ title: 'X', url: 'https://x.example.com' }).ogCard).toBe('summary');
+		expect(() =>
+			defineFilepressConfig({ title: 'X', url: 'https://x.example.com', ogCard: 'huge' as 'large' })
+		).toThrow(/ogCard/);
+	});
+
 	it('rejects an unknown theme preset', () => {
 		expect(() =>
 			defineFilepressConfig({ title: 'X', url: 'https://x.example.com', theme: 'neon' as 'essay' })

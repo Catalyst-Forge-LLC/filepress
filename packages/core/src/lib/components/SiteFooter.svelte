@@ -51,14 +51,14 @@
 		<span class="footer-end">
 			{#if collections.length}
 				<span class="footer-collections">
-					{#each collections as item (item.href)}
+					{#each collections as item}
 						{@render footerLink(item)}
 					{/each}
 				</span>
 			{/if}
 			{#if utilities.length}
 				<span class="footer-links">
-					{#each utilities as item (item.href)}
+					{#each utilities as item}
 						{@render footerLink(item)}
 					{/each}
 				</span>

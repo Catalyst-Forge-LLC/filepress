@@ -29,7 +29,7 @@
 			</a>
 		</div>
 		<nav class="site-nav" aria-label="Primary">
-			{#each site.nav as item (item.href)}
+			{#each site.nav as item}
 				<a
 					href={item.href}
 					class:has-icon={Boolean(item.icon)}

@@ -298,6 +298,10 @@ function runSiteCommand(argv) {
 		return;
 	}
 
+	// A build is always for production. A tool that ships a site from its own dev server can pass on
+	// NODE_ENV=development, and Vite would then publish the dev app, hydration and all.
+	if (command === 'build') env.NODE_ENV = 'production';
+
 	// dev | build → vite
 	const viteArgs = [command];
 	if (args.host !== null) viteArgs.push('--host', args.host === 'true' ? '0.0.0.0' : args.host);
